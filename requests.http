@@ -1,0 +1,25 @@
+@host=http://localhost:8080
+
+
+### Create Categorie
+
+POST {{host}}/odata/v4/AdminService/Categories
+Content-Type: application/json
+
+{"ID": 1, "name": "TechEd", "descr": "TechEd related topics", "children": [{"ID": 10, "name": "CAP Java", "descr": "Run on Java"}, {"ID": 11, "name": "CAP Node.js", "descr": "Run on Node.js"}]}
+
+### Get Categories
+GET {{host}}/odata/v4/AdminService/Categories
+
+### Get Categories & expand children
+GET {{host}}/odata/v4/AdminService/Categories?$expand=children
+
+### Get Categories & expand parent
+GET {{host}}/odata/v4/AdminService/Categories?$expand=parent
+
+
+### Query Categorie
+GET {{host}}/odata/v4/AdminService/Categories(10)
+
+### Query Categorie & expand childre
+GET {{host}}/odata/v4/AdminService/Categories(10)?expand=children
